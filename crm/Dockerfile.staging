@@ -1,0 +1,23 @@
+# Staging only: reuse the existing production-compatible image as a base, but
+# never tag, restart, mount, or overwrite production containers or volumes.
+FROM snapp/frappe-crm:v1.86.0-leadops82
+
+USER root
+COPY overrides/LeadWorkflowPanel.vue /home/frappe/frappe-bench/apps/crm/frontend/src/components/LeadWorkflowPanel.vue
+COPY overrides/session.py /home/frappe/frappe-bench/apps/crm/crm/api/session.py
+COPY vazirmatn-global.css /tmp/leadops-vazirmatn-global.css
+RUN set -eux; \
+    assets=/home/frappe/frappe-bench/apps/crm/crm/public/frontend/assets; \
+    cp -a "$assets" /tmp/leadops-base-assets; \
+    cd /home/frappe/frappe-bench/apps/crm/frontend; \
+    yarn build; \
+    mkdir -p "$assets/leadops-fonts"; \
+    cp -a /tmp/leadops-base-assets/leadops-fonts/. "$assets/leadops-fonts/"; \
+    cp /tmp/leadops-base-assets/snapp-pay-logo.png "$assets/snapp-pay-logo.png"; \
+    for css in "$assets"/index-*.css; do \
+      cat /tmp/leadops-vazirmatn-global.css >> "$css"; \
+    done; \
+    sed -i -E 's#(index-[A-Za-z0-9_-]+\.css)(\?v=[A-Za-z0-9-]+)?#\1?v=crm-staging-pdf-1#g' /home/frappe/frappe-bench/apps/crm/crm/public/frontend/index.html; \
+    chown -R frappe:root "$assets/leadops-fonts"; \
+    rm -rf /tmp/leadops-vazirmatn-global.css /tmp/leadops-base-assets
+USER frappe

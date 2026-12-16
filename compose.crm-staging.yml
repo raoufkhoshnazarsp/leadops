@@ -1,0 +1,126 @@
+name: leadops-crm-staging
+
+x-crm: &crm
+  image: leadops-crm-staging:pdf-sales-actions-v1
+  pull_policy: never
+  restart: unless-stopped
+  volumes:
+    - sites:/home/frappe/frappe-bench/sites
+  networks:
+    - staging
+
+services:
+  backend:
+    <<: *crm
+    depends_on:
+      configurator:
+        condition: service_completed_successfully
+    environment:
+      GUNICORN_WORKERS: "1"
+      GUNICORN_THREADS: "2"
+      GUNICORN_TIMEOUT: "120"
+    healthcheck:
+      test:
+        - CMD
+        - env/bin/python
+        - -c
+        - "import urllib.request; r=urllib.request.Request('http://127.0.0.1:8000/api/method/ping', headers={'Host': 'crm-staging.local'}); urllib.request.urlopen(r, timeout=8)"
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+    deploy:
+      resources:
+        limits:
+          memory: 1100M
+
+  frontend:
+    <<: *crm
+    command: nginx-entrypoint.sh
+    depends_on:
+      backend:
+        condition: service_healthy
+    environment:
+      BACKEND: backend:8000
+      CLIENT_MAX_BODY_SIZE: 10m
+      FRAPPE_SITE_NAME_HEADER: crm-staging.local
+      NGINX_LISTEN_PORT: "8080"
+      PROXY_READ_TIMEOUT: "120"
+      UPSTREAM_REAL_IP_ADDRESS: 127.0.0.1
+      UPSTREAM_REAL_IP_HEADER: X-Forwarded-For
+      UPSTREAM_REAL_IP_RECURSIVE: "off"
+    ports:
+      - "127.0.0.1:18080:8080"
+    deploy:
+      resources:
+        limits:
+          memory: 200M
+
+  configurator:
+    <<: *crm
+    restart: "no"
+    entrypoint: bash
+    command:
+      - -c
+      - "ls -1 apps > sites/apps.txt; bench set-config -g db_host db; bench set-config -gp db_port 3306; bench set-config -g redis_cache redis://redis-cache:6379; bench set-config -g redis_queue redis://redis-queue:6379; bench set-config -g redis_socketio redis://redis-queue:6379; bench set-config -g chromium_path /usr/lib/chromium/chromium-headless-shell; bench set-config -g mute_emails true; bench set-config -g disable_scheduler true; bench set-config -gp socketio_port 9000;"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis-cache:
+        condition: service_started
+      redis-queue:
+        condition: service_started
+
+  db:
+    image: mariadb:11.8
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --skip-character-set-client-handshake
+      - --max_allowed_packet=64M
+    environment:
+      MARIADB_AUTO_UPGRADE: "1"
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set a generated staging-only password}
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 15s
+    volumes:
+      - db-data:/var/lib/mysql
+    networks:
+      - staging
+    deploy:
+      resources:
+        limits:
+          memory: 600M
+
+  redis-cache:
+    image: redis:8.6-alpine
+    command: redis-server --maxmemory 128mb --maxmemory-policy allkeys-lru --save ""
+    networks:
+      - staging
+
+  redis-queue:
+    image: redis:8.6-alpine
+    command: redis-server --maxmemory 128mb --maxmemory-policy noeviction --save ""
+    volumes:
+      - redis-queue-data:/data
+    networks:
+      - staging
+
+# This network, these volumes and the loopback-only port are never shared with
+# frappecrm or leadops. No scheduler, queue worker, webhook or collector runs.
+networks:
+  staging:
+    name: leadops-crm-staging-network
+    driver: bridge
+
+volumes:
+  sites:
+    name: leadops-crm-staging-sites
+  db-data:
+    name: leadops-crm-staging-db-data
+  redis-queue-data:
+    name: leadops-crm-staging-redis-queue-data

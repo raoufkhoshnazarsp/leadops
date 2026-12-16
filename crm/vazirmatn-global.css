@@ -1,0 +1,31 @@
+
+/* leadops-vazirmatn-global */
+@font-face{font-family:Vazirmatn;src:url('./leadops-fonts/Vazirmatn-Regular.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url('./leadops-fonts/Vazirmatn-Medium.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url('./leadops-fonts/Vazirmatn-SemiBold.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:Vazirmatn;src:url('./leadops-fonts/Vazirmatn-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+html,body,#app,#app *,button,input,textarea,select,option,table,th,td{font-family:Vazirmatn,Tahoma,Arial,sans-serif!important}
+:root{--snapp-blue:#0788f5;--snapp-blue-dark:#006ed1;--snapp-blue-soft:#eaf5ff;--snapp-navy:#10233b}
+body{background:#f6f9fc!important;color:var(--snapp-navy)}
+::selection{background:#cce8ff;color:#043e73}
+#app button.bg-surface-gray-10{background:var(--snapp-blue)!important;border-color:var(--snapp-blue)!important;box-shadow:0 5px 14px rgba(7,136,245,.18)}
+#app button.bg-surface-gray-10:hover{background:var(--snapp-blue-dark)!important}
+#app a.router-link-active{color:var(--snapp-blue-dark)!important}
+#app input:focus,#app textarea:focus,#app select:focus{border-color:var(--snapp-blue)!important;box-shadow:0 0 0 3px rgba(7,136,245,.10)!important}
+#app [class*="grid-row"]{transition:background-color .16s ease}
+#app [class*="grid-row"]:hover{background:var(--snapp-blue-soft)!important}
+#app [class*="grid-row"],#app [class*="grid-row"] *{font-size:12px!important;line-height:1.45!important}
+#app [class*="grid-header"],#app [class*="grid-header"] *{font-size:11px!important}
+#app .text-base{font-size:12px!important;line-height:1.45!important}
+#app main{min-width:0!important;overflow-x:hidden!important}
+#app [class*="ViewControls"],#app [class*="view-controls"]{position:relative!important;z-index:20!important;background:#fff!important}
+#app [class*="grid-row"]{min-height:42px!important}
+#app [class*="border-outline"],#app [class*="border-surface"]{border-color:#e8e3eb}
+.snapp-pay-brand{display:flex;align-items:center;gap:10px;margin:2px 2px 12px;padding:10px;border-radius:14px;background:linear-gradient(135deg,#fff 0%,#eaf5ff 100%);border:1px solid #d9ecff;box-shadow:0 5px 18px rgba(7,136,245,.08)}
+.snapp-pay-brand img{width:42px;height:30px;object-fit:contain;object-position:left center}
+.snapp-pay-brand strong{display:block;color:var(--snapp-blue-dark);font-size:15px;line-height:1.3}
+.snapp-pay-brand span{display:block;color:#60758b;font-size:10px;margin-top:2px}
+.snapp-pay-brand--collapsed{justify-content:center;padding:8px 3px}.snapp-pay-brand--collapsed img{width:34px}
+/* Context shown when the manager routes a lead to the mass-acquisition owner. */
+.leadops-assignment-note{padding:.65rem .75rem;border-radius:.6rem;background:#eef8ff;color:#075985;font-size:.8rem;line-height:1.6}
+.leadops-evidence-card{width:min(760px,calc(100vw - 2rem));max-height:90vh;overflow:auto}.leadops-evidence-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem}.leadops-evidence-grid label{display:flex;flex-direction:column;gap:.35rem}.leadops-check-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem .65rem;padding:.55rem;border:1px solid #e5e7eb;border-radius:.65rem;background:#fafafa}.leadops-check-grid label{display:flex;align-items:center;gap:.4rem;font-size:.78rem;line-height:1.5}.leadops-check-grid input{accent-color:#0096ff}@media(max-width:700px){.leadops-evidence-grid,.leadops-check-grid{grid-template-columns:1fr}}

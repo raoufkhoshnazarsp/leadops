@@ -1,0 +1,325 @@
+{
+  "version": "2026-10-04",
+  "categories": [
+    {
+      "owning_vertical": "Digital",
+      "super_category_fa": "فناوری و الکترونیک",
+      "category_fa": "تجهیزات الکترونیکی اداری"
+    },
+    {
+      "owning_vertical": "Digital",
+      "super_category_fa": "فناوری و الکترونیک",
+      "category_fa": "رایانه، قطعات و نمایشگر"
+    },
+    {
+      "owning_vertical": "Digital",
+      "super_category_fa": "فناوری و الکترونیک",
+      "category_fa": "کالای دیجیتال کارکرده"
+    },
+    {
+      "owning_vertical": "Digital",
+      "super_category_fa": "فناوری و الکترونیک",
+      "category_fa": "گوشی موبایل"
+    },
+    {
+      "owning_vertical": "Digital",
+      "super_category_fa": "فناوری و الکترونیک",
+      "category_fa": "گیمینگ و دستگاه‌های هوشمند"
+    },
+    {
+      "owning_vertical": "Digital",
+      "super_category_fa": "فناوری و الکترونیک",
+      "category_fa": "لپ‌تاپ و تبلت"
+    },
+    {
+      "owning_vertical": "Digital",
+      "super_category_fa": "فناوری و الکترونیک",
+      "category_fa": "لوازم جانبی"
+    },
+    {
+      "owning_vertical": "Fashion",
+      "super_category_fa": "مد، پوشاک و اکسسوری",
+      "category_fa": "اکسسوری"
+    },
+    {
+      "owning_vertical": "Fashion",
+      "super_category_fa": "مد، پوشاک و اکسسوری",
+      "category_fa": "پوشاک"
+    },
+    {
+      "owning_vertical": "Fashion",
+      "super_category_fa": "مد، پوشاک و اکسسوری",
+      "category_fa": "پوشاک ورزشی و فضای باز"
+    },
+    {
+      "owning_vertical": "Fashion",
+      "super_category_fa": "مد، پوشاک و اکسسوری",
+      "category_fa": "کفش"
+    },
+    {
+      "owning_vertical": "FMCG",
+      "super_category_fa": "خوراک و نوشیدنی",
+      "category_fa": "تنقلات و شیرینی"
+    },
+    {
+      "owning_vertical": "FMCG",
+      "super_category_fa": "خوراک و نوشیدنی",
+      "category_fa": "خواربار و مواد اولیه غذایی"
+    },
+    {
+      "owning_vertical": "FMCG",
+      "super_category_fa": "خوراک و نوشیدنی",
+      "category_fa": "غذای آماده و منجمد"
+    },
+    {
+      "owning_vertical": "FMCG",
+      "super_category_fa": "خوراک و نوشیدنی",
+      "category_fa": "گوشت، مرغ و آبزیان"
+    },
+    {
+      "owning_vertical": "FMCG",
+      "super_category_fa": "خوراک و نوشیدنی",
+      "category_fa": "لبنیات و صبحانه"
+    },
+    {
+      "owning_vertical": "FMCG",
+      "super_category_fa": "خوراک و نوشیدنی",
+      "category_fa": "میوه و سبزیجات"
+    },
+    {
+      "owning_vertical": "FMCG",
+      "super_category_fa": "خوراک و نوشیدنی",
+      "category_fa": "نوشیدنی‌ها"
+    },
+    {
+      "owning_vertical": "FMCG",
+      "super_category_fa": "کودک و خانواده",
+      "category_fa": "مادر و کودک"
+    },
+    {
+      "owning_vertical": "FMCG",
+      "super_category_fa": "مراقبت حیوانات خانگی",
+      "category_fa": "مراقبت حیوانات خانگی"
+    },
+    {
+      "owning_vertical": "FMCG",
+      "super_category_fa": "ملزومات و مراقبت خانه",
+      "category_fa": "شوینده و مراقبت خانه"
+    },
+    {
+      "owning_vertical": "Gold",
+      "super_category_fa": "طلا، جواهر و فلزات گران‌بها",
+      "category_fa": "سکه"
+    },
+    {
+      "owning_vertical": "Gold",
+      "super_category_fa": "طلا، جواهر و فلزات گران‌بها",
+      "category_fa": "طلا و جواهر"
+    },
+    {
+      "owning_vertical": "H&B",
+      "super_category_fa": "زیبایی و مراقبت شخصی",
+      "category_fa": "آرایش و محصولات زیبایی"
+    },
+    {
+      "owning_vertical": "H&B",
+      "super_category_fa": "زیبایی و مراقبت شخصی",
+      "category_fa": "بهداشت و مراقبت شخصی"
+    },
+    {
+      "owning_vertical": "H&B",
+      "super_category_fa": "زیبایی و مراقبت شخصی",
+      "category_fa": "عطر و رایحه"
+    },
+    {
+      "owning_vertical": "H&B",
+      "super_category_fa": "زیبایی و مراقبت شخصی",
+      "category_fa": "مراقبت پوست"
+    },
+    {
+      "owning_vertical": "H&B",
+      "super_category_fa": "زیبایی و مراقبت شخصی",
+      "category_fa": "مراقبت مو"
+    },
+    {
+      "owning_vertical": "H&B",
+      "super_category_fa": "سلامت و تندرستی",
+      "category_fa": "تجهیزات و ملزومات پزشکی"
+    },
+    {
+      "owning_vertical": "H&B",
+      "super_category_fa": "سلامت و تندرستی",
+      "category_fa": "تغذیه و مکمل"
+    },
+    {
+      "owning_vertical": "H&B",
+      "super_category_fa": "سلامت و تندرستی",
+      "category_fa": "داروخانه و دارو"
+    },
+    {
+      "owning_vertical": "Home",
+      "super_category_fa": "تجهیزات صنعتی و حرفه‌ای",
+      "category_fa": "تجهیزات صنعتی و حرفه‌ای"
+    },
+    {
+      "owning_vertical": "Home",
+      "super_category_fa": "خانه و زندگی",
+      "category_fa": "ابزار و یراق‌آلات"
+    },
+    {
+      "owning_vertical": "Home",
+      "super_category_fa": "خانه و زندگی",
+      "category_fa": "باغ و فضای باز"
+    },
+    {
+      "owning_vertical": "Home",
+      "super_category_fa": "خانه و زندگی",
+      "category_fa": "خانه و آشپزخانه"
+    },
+    {
+      "owning_vertical": "Home",
+      "super_category_fa": "خانه و زندگی",
+      "category_fa": "لوازم خانگی و الکترونیکی"
+    },
+    {
+      "owning_vertical": "Home",
+      "super_category_fa": "خودرو و حمل‌ونقل",
+      "category_fa": "محصولات خودرو و موتورسیکلت"
+    },
+    {
+      "owning_vertical": "Home",
+      "super_category_fa": "فرهنگ، اسباب‌بازی و سرگرمی",
+      "category_fa": "کتاب، اسباب‌بازی و سرگرمی"
+    },
+    {
+      "owning_vertical": "Home",
+      "super_category_fa": "ورزش، تفریح و سفر",
+      "category_fa": "تجهیزات ورزش و فضای باز"
+    },
+    {
+      "owning_vertical": "Services",
+      "super_category_fa": "آموزش و یادگیری",
+      "category_fa": "آموزش و مهارت‌آموزی"
+    },
+    {
+      "owning_vertical": "Services",
+      "super_category_fa": "خانه و زندگی",
+      "category_fa": "خدمات خانه و ملک"
+    },
+    {
+      "owning_vertical": "Services",
+      "super_category_fa": "خدمات دیجیتال و ارتباطات",
+      "category_fa": "اشتراک و محتوای دیجیتال"
+    },
+    {
+      "owning_vertical": "Services",
+      "super_category_fa": "خدمات دیجیتال و ارتباطات",
+      "category_fa": "خدمات فناوری"
+    },
+    {
+      "owning_vertical": "Services",
+      "super_category_fa": "خدمات دیجیتال و ارتباطات",
+      "category_fa": "مخابرات و ارتباطات"
+    },
+    {
+      "owning_vertical": "Services",
+      "super_category_fa": "خدمات شخصی و عمومی",
+      "category_fa": "خدمات اجاره"
+    },
+    {
+      "owning_vertical": "Services",
+      "super_category_fa": "خدمات شخصی و عمومی",
+      "category_fa": "خدمات حقوقی و اداری"
+    },
+    {
+      "owning_vertical": "Services",
+      "super_category_fa": "خدمات شخصی و عمومی",
+      "category_fa": "خدمات شخصی و خانواده"
+    },
+    {
+      "owning_vertical": "Services",
+      "super_category_fa": "خدمات شخصی و عمومی",
+      "category_fa": "خدمات مذهبی، خیریه و اجتماعی"
+    },
+    {
+      "owning_vertical": "Services",
+      "super_category_fa": "خدمات شخصی و عمومی",
+      "category_fa": "سایر خدمات"
+    },
+    {
+      "owning_vertical": "Services",
+      "super_category_fa": "خدمات کسب‌وکار و حرفه‌ای",
+      "category_fa": "خدمات رسانه و خلاقیت"
+    },
+    {
+      "owning_vertical": "Services",
+      "super_category_fa": "خدمات کسب‌وکار و حرفه‌ای",
+      "category_fa": "خدمات کسب‌وکار و حرفه‌ای"
+    },
+    {
+      "owning_vertical": "Services",
+      "super_category_fa": "خدمات مالی",
+      "category_fa": "خدمات پرداخت و دیجیتال بین‌المللی"
+    },
+    {
+      "owning_vertical": "Services",
+      "super_category_fa": "خدمات مالی",
+      "category_fa": "خدمات مالی و بیمه"
+    },
+    {
+      "owning_vertical": "Services",
+      "super_category_fa": "خودرو و حمل‌ونقل",
+      "category_fa": "حمل‌ونقل و ارسال"
+    },
+    {
+      "owning_vertical": "Services",
+      "super_category_fa": "خودرو و حمل‌ونقل",
+      "category_fa": "خدمات خودرو"
+    },
+    {
+      "owning_vertical": "Services",
+      "super_category_fa": "زیبایی و مراقبت شخصی",
+      "category_fa": "خدمات زیبایی"
+    },
+    {
+      "owning_vertical": "Services",
+      "super_category_fa": "سلامت و تندرستی",
+      "category_fa": "خدمات سلامت و پزشکی"
+    },
+    {
+      "owning_vertical": "Services",
+      "super_category_fa": "سلامت و تندرستی",
+      "category_fa": "خدمات ورزش و تندرستی"
+    },
+    {
+      "owning_vertical": "Services",
+      "super_category_fa": "غذا و پذیرایی",
+      "category_fa": "خدمات غذا و پذیرایی"
+    },
+    {
+      "owning_vertical": "Services",
+      "super_category_fa": "مراقبت حیوانات خانگی",
+      "category_fa": "خدمات حیوانات خانگی"
+    },
+    {
+      "owning_vertical": "Services",
+      "super_category_fa": "ورزش، تفریح و سفر",
+      "category_fa": "بلیت، عضویت و دسترسی"
+    },
+    {
+      "owning_vertical": "Services",
+      "super_category_fa": "ورزش، تفریح و سفر",
+      "category_fa": "رویداد و سرگرمی"
+    },
+    {
+      "owning_vertical": "Services",
+      "super_category_fa": "ورزش، تفریح و سفر",
+      "category_fa": "سفر و گردشگری"
+    },
+    {
+      "owning_vertical": "Services",
+      "super_category_fa": "ورزش، تفریح و سفر",
+      "category_fa": "ورزش و تفریح"
+    }
+  ]
+}
