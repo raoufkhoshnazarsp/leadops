@@ -1,0 +1,39 @@
+# Secrets and real environment configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Data, exports, and backups
+*.sqlite
+*.sqlite3
+*.csv
+*.sql.gz
+*.dump
+backups/
+backups/
+data/
+
+# Local development state
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+.idea/
+.vscode/
+
+# Temporary snapshots and local Compose overrides
+*.bak*
+*.pre-*
+*.rollback-*
+docker-compose.override.yml
+
+# Runtime and tooling
+*.log
+.coverage
+htmlcov/
+.DS_Store

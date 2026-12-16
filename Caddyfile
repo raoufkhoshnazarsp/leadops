@@ -1,0 +1,40 @@
+{
+  default_sni 89.106.206.225
+}
+
+(security_headers) {
+  header {
+    X-Content-Type-Options nosniff
+    X-Frame-Options SAMEORIGIN
+    Referrer-Policy strict-origin-when-cross-origin
+    Permissions-Policy "camera=(), microphone=(), geolocation=()"
+    -Server
+  }
+}
+(block_sensitive_paths) {
+  @sensitive path /.env* /.git* /.aws* /.ssh* /wp-config* /database.sql /backup* /phpinfo.php
+  respond @sensitive 404
+}
+lead-api.89-106-206-225.sslip.io {
+  encode zstd gzip
+  import security_headers
+  import block_sensitive_paths
+  reverse_proxy api:8000
+}
+lead-api.89-106-206-225.nip.io {
+  encode zstd gzip
+  import security_headers
+  import block_sensitive_paths
+  reverse_proxy api:8000
+}
+89.106.206.225 {
+  tls {
+    issuer acme {
+      profile shortlived
+    }
+  }
+  encode zstd gzip
+  import security_headers
+  import block_sensitive_paths
+  reverse_proxy api:8000
+}
