@@ -1,12 +1,12 @@
 # Isolated CRM Staging
 
-This stack verifies the initial-lead-action PDF changes on an **empty** site named
-`crm-staging.local`. It never imports Production data, connects to LeadOps, starts a
-scheduler/worker, or changes the public Caddy configuration.
+This stack verifies Dev changes on an **empty** site named `crm-staging.local`. It never
+imports Production data, connects to LeadOps, starts a scheduler/worker, or changes the
+public Caddy configuration.
 
 ## Isolation
 
-- Image: `leadops-crm-staging:pdf-sales-actions-v1` (the Production tag is never changed).
+- Image: `leadops-crm-staging:user-admin-v1` (the Production tag is never changed).
 - Network: `leadops-crm-staging-network`.
 - Volumes: `leadops-crm-staging-{sites,db-data,redis-queue-data}`.
 - MariaDB and both Redis services are private to the Staging network.
@@ -27,7 +27,7 @@ available through `sudo -n`.
 2. Build the Staging-only image:
 
    ```sh
-   sudo docker build -t leadops-crm-staging:pdf-sales-actions-v1 \
+   sudo docker build -t leadops-crm-staging:user-admin-v1 \
      -f crm/Dockerfile.staging crm
    ```
 
@@ -82,6 +82,21 @@ future follow-ups/tasks, manager referrals, server-side role restrictions, histo
 negotiation values, API persistence, and preservation of direct manager rechecks.
 It creates synthetic test records but no Production records.
 
+The user-administration page has its own pair: static checks for the role catalog, the
+history schema and the shipped files, and integration checks that create seven synthetic
+`ua-*@crm-staging.local` accounts and remove them afterwards. It is also the suite that
+installs the `CRM User Access Log` DocType on first use, as Production will, because no
+`bench migrate` runs there.
+
+```sh
+sudo docker compose --env-file .env.crm-staging -f compose.crm-staging.yml run --rm --no-deps \
+  --entrypoint "" -v "$PWD/crm:/tmp/leadops-staging:ro" backend \
+  env/bin/python /tmp/leadops-staging/tests/test_user_admin_static.py
+sudo docker compose --env-file .env.crm-staging -f compose.crm-staging.yml run --rm --no-deps \
+  --entrypoint "" -v "$PWD/crm:/tmp/leadops-staging:ro" backend \
+  env/bin/python /tmp/leadops-staging/tests/test_user_admin_integration.py
+```
+
 ## Local access
 
 Establish an SSH tunnel to the Staging host, for example:
@@ -96,6 +111,6 @@ The stack does not expose a public DNS name or Production credentials.
 ## Production boundary
 
 This directory and Compose stack do not perform a Production migration. Rebuilding
-or tagging `snapp/frappe-crm:v1.86.0-leadops82`, restarting Production services,
+or tagging `snapp/frappe-crm:v1.86.0-leadops83`, restarting Production services,
 importing its database, and changing public routes are deliberately out of scope.
 Any future Production deployment requires a separate review and approval.

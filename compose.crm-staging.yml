@@ -1,7 +1,7 @@
 name: leadops-crm-staging
 
 x-crm: &crm
-  image: leadops-crm-staging:pdf-sales-actions-v1
+  image: leadops-crm-staging:user-admin-v1
   pull_policy: never
   restart: unless-stopped
   volumes:

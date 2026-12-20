@@ -16,15 +16,15 @@ COPY overrides/Tasks.vue /home/frappe/frappe-bench/apps/crm/frontend/src/pages/T
 COPY overrides/ActivityHeader.vue /home/frappe/frappe-bench/apps/crm/frontend/src/components/Activities/ActivityHeader.vue
 COPY overrides/AppSidebar.vue /home/frappe/frappe-bench/apps/crm/frontend/src/components/Layouts/AppSidebar.vue
 COPY overrides/Settings.vue /home/frappe/frappe-bench/apps/crm/frontend/src/components/Settings/Settings.vue
-COPY overrides/Users.vue /home/frappe/frappe-bench/apps/crm/frontend/src/components/Settings/Users.vue
-COPY overrides/OperationalUserPage.vue /home/frappe/frappe-bench/apps/crm/frontend/src/components/Settings/OperationalUserPage.vue
-COPY overrides/EditOperationalUserPage.vue /home/frappe/frappe-bench/apps/crm/frontend/src/components/Settings/EditOperationalUserPage.vue
+COPY overrides/UserAdminPage.vue /home/frappe/frappe-bench/apps/crm/frontend/src/components/Settings/UserAdminPage.vue
+COPY overrides/UserEditPanel.vue /home/frappe/frappe-bench/apps/crm/frontend/src/components/Settings/UserEditPanel.vue
 COPY overrides/navigation.js /home/frappe/frappe-bench/apps/crm/frontend/src/utils/navigation.js
 COPY overrides/AssignToBody.vue /home/frappe/frappe-bench/apps/crm/frontend/src/components/AssignToBody.vue
 COPY overrides/DashboardItem.vue /home/frappe/frappe-bench/apps/crm/frontend/src/components/Dashboard/DashboardItem.vue
 COPY overrides/Scoreboard.vue /home/frappe/frappe-bench/apps/crm/frontend/src/pages/Scoreboard.vue
 COPY overrides/router.js /home/frappe/frappe-bench/apps/crm/frontend/src/router.js
 COPY overrides/session.py /home/frappe/frappe-bench/apps/crm/crm/api/session.py
+COPY overrides/user_admin.py /home/frappe/frappe-bench/apps/crm/crm/api/user_admin.py
 COPY taxonomy.json /home/frappe/frappe-bench/apps/crm/crm/api/leadops_taxonomy.json
 COPY overrides/dashboard.py /home/frappe/frappe-bench/apps/crm/crm/api/dashboard.py
 COPY overrides/fa.po /home/frappe/frappe-bench/apps/crm/crm/locale/fa.po
@@ -47,8 +47,8 @@ RUN set -eux; \
     for css in "$assets"/index-*.css; do \
       grep -q leadops-vazirmatn-global "$css" || cat /tmp/vazirmatn-global.css >> "$css"; \
     done; \
-    sed -i -E 's#(index-[A-Za-z0-9_-]+\.css)#\1?v=snapp-pay-82#g; s#<title>[^<]*</title>#<title>سامانه جذب مرچنت اسنپ‌پی</title>#g' /home/frappe/frappe-bench/apps/crm/crm/public/frontend/index.html; \
-    printf '\n/* leadops-cache-refresh-v82 */\nself.addEventListener("install",()=>self.skipWaiting());self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.map(k=>caches.delete(k)))).then(()=>self.clients.claim())));\n' >> /home/frappe/frappe-bench/apps/crm/crm/public/frontend/sw.js; \
+    sed -i -E 's#(index-[A-Za-z0-9_-]+\.css)#\1?v=snapp-pay-84#g; s#<title>[^<]*</title>#<title>سامانه جذب مرچنت اسنپ‌پی</title>#g' /home/frappe/frappe-bench/apps/crm/crm/public/frontend/index.html; \
+    printf '\n/* leadops-cache-refresh-v84 */\nself.addEventListener("install",()=>self.skipWaiting());self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.map(k=>caches.delete(k)))).then(()=>self.clients.claim())));\n' >> /home/frappe/frappe-bench/apps/crm/crm/public/frontend/sw.js; \
     chown -R frappe:root "$font_dir"; \
     rm /tmp/vazirmatn-global.css
 USER frappe

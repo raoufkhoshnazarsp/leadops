@@ -1,7 +1,7 @@
 <template>
   <Dialog
     v-model:open="showSettings"
-    size="4xl"
+    :size="activeTab?.label === 'کاربران' ? '7xl' : '4xl'"
     :disableOutsideClickToClose="disableSettingModalOutsideClick"
     @close="activeSettingsPage = ''"
   >
@@ -44,12 +44,11 @@
 import SlidersIcon from '@/components/Icons/SlidersIcon.vue'
 import ProfilePage from '@/components/Settings/Profile/ProfilePage.vue'
 import PreferencesSettings from '@/components/Settings/PreferencesSettings.vue'
-import Users from '@/components/Settings/Users.vue'
-import OperationalUserPage from '@/components/Settings/OperationalUserPage.vue'
-import EditOperationalUserPage from '@/components/Settings/EditOperationalUserPage.vue'
+import UserAdminPage from '@/components/Settings/UserAdminPage.vue'
 import Hierarchy from '@/components/Settings/Hierarchy/Hierarchy.vue'
 import Icon from '@/components/Icon.vue'
 import { sessionStore } from '@/stores/session'
+import { usersStore } from '@/stores/users'
 import {
   showSettings,
   activeSettingsPage,
@@ -60,9 +59,9 @@ import { ref, markRaw, computed, watch, h } from 'vue'
 import LucideNetwork from '~icons/lucide/network'
 
 const session = sessionStore()
-const isSystemAdmin = computed(() =>
-  ['Administrator', 'ali.fadaei@snapppay.ir'].includes(session.user),
-)
+const { isAdmin } = usersStore()
+// The same boundary as crm.api.session._require_user_admin: Administrator or System Manager.
+const isSystemAdmin = computed(() => session.user === 'Administrator' || isAdmin(session.user))
 
 const tabs = computed(() => {
   const result = [
@@ -86,9 +85,7 @@ const tabs = computed(() => {
     result.push({
       label: 'مدیریت تیم',
       items: [
-        { label: 'کاربران', icon: 'users', component: markRaw(Users) },
-        { label: 'افزودن کاربر', icon: 'user-plus', component: markRaw(OperationalUserPage) },
-        { label: 'ویرایش کاربر', icon: 'user-cog', component: markRaw(EditOperationalUserPage), hidden: true },
+        { label: 'کاربران', icon: 'users', component: markRaw(UserAdminPage) },
         { label: 'ساختار تیم‌ها', icon: LucideNetwork, component: markRaw(Hierarchy) },
       ],
     })

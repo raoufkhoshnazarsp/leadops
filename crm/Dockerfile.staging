@@ -1,12 +1,19 @@
-# Staging only: reuse the existing production-compatible image as a base, but
-# never tag, restart, mount, or overwrite production containers or volumes.
-FROM snapp/frappe-crm:v1.86.0-leadops82
+# Staging only: reuse the current production image as a base, but never tag,
+# restart, mount, or overwrite production containers or volumes. The repository
+# files are copied on top and the frontend is rebuilt from them, so Staging shows
+# exactly what the Dev branch contains. Server-side files are copied last so
+# that a Python-only change reuses the cached frontend build.
+FROM snapp/frappe-crm:v1.86.0-leadops83
 
 USER root
 COPY overrides/LeadWorkflowPanel.vue /home/frappe/frappe-bench/apps/crm/frontend/src/components/LeadWorkflowPanel.vue
-COPY overrides/session.py /home/frappe/frappe-bench/apps/crm/crm/api/session.py
+COPY overrides/Settings.vue /home/frappe/frappe-bench/apps/crm/frontend/src/components/Settings/Settings.vue
+COPY overrides/UserAdminPage.vue /home/frappe/frappe-bench/apps/crm/frontend/src/components/Settings/UserAdminPage.vue
+COPY overrides/UserEditPanel.vue /home/frappe/frappe-bench/apps/crm/frontend/src/components/Settings/UserEditPanel.vue
 COPY vazirmatn-global.css /tmp/leadops-vazirmatn-global.css
 RUN set -eux; \
+    settings=/home/frappe/frappe-bench/apps/crm/frontend/src/components/Settings; \
+    rm -f "$settings/Users.vue" "$settings/OperationalUserPage.vue" "$settings/EditOperationalUserPage.vue"; \
     assets=/home/frappe/frappe-bench/apps/crm/crm/public/frontend/assets; \
     cp -a "$assets" /tmp/leadops-base-assets; \
     cd /home/frappe/frappe-bench/apps/crm/frontend; \
@@ -17,7 +24,9 @@ RUN set -eux; \
     for css in "$assets"/index-*.css; do \
       cat /tmp/leadops-vazirmatn-global.css >> "$css"; \
     done; \
-    sed -i -E 's#(index-[A-Za-z0-9_-]+\.css)(\?v=[A-Za-z0-9-]+)?#\1?v=crm-staging-pdf-1#g' /home/frappe/frappe-bench/apps/crm/crm/public/frontend/index.html; \
+    sed -i -E 's#(index-[A-Za-z0-9_-]+\.css)(\?v=[A-Za-z0-9-]+)?#\1?v=crm-staging-ua-1#g' /home/frappe/frappe-bench/apps/crm/crm/public/frontend/index.html; \
     chown -R frappe:root "$assets/leadops-fonts"; \
     rm -rf /tmp/leadops-vazirmatn-global.css /tmp/leadops-base-assets
+COPY overrides/session.py /home/frappe/frappe-bench/apps/crm/crm/api/session.py
+COPY overrides/user_admin.py /home/frappe/frappe-bench/apps/crm/crm/api/user_admin.py
 USER frappe
