@@ -315,8 +315,14 @@ const route = useRoute()
 const leadsListView = ref(null)
 const showLeadModal = ref(false)
 const canCreateLead = computed(() => {
+  // Every CRM operator (vertical managers, team specialists and platform staff)
+  // may register a new business; the endpoint validates the caller and routes
+  // the lead to the owning vertical manager for review.
   const roles = getUser(user)?.roles || []
-  return user === 'Administrator' || roles.includes('System Manager') || roles.includes('Sales Manager')
+  return (
+    user === 'Administrator' ||
+    ['System Manager', 'Sales Manager', 'Sales User'].some((role) => roles.includes(role))
+  )
 })
 
 on('trigger_lead_create', (data) => {

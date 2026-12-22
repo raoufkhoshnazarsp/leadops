@@ -47,8 +47,8 @@ RUN set -eux; \
     for css in "$assets"/index-*.css; do \
       grep -q leadops-vazirmatn-global "$css" || cat /tmp/vazirmatn-global.css >> "$css"; \
     done; \
-    sed -i -E 's#(index-[A-Za-z0-9_-]+\.css)#\1?v=snapp-pay-84#g; s#<title>[^<]*</title>#<title>سامانه جذب مرچنت اسنپ‌پی</title>#g' /home/frappe/frappe-bench/apps/crm/crm/public/frontend/index.html; \
-    printf '\n/* leadops-cache-refresh-v84 */\nself.addEventListener("install",()=>self.skipWaiting());self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.map(k=>caches.delete(k)))).then(()=>self.clients.claim())));\n' >> /home/frappe/frappe-bench/apps/crm/crm/public/frontend/sw.js; \
+    sed -i -E 's#(index-[A-Za-z0-9_-]+\.css)#\1?v=snapp-pay-85#g; s#<title>[^<]*</title>#<title>سامانه جذب مرچنت اسنپ‌پی</title>#g' /home/frappe/frappe-bench/apps/crm/crm/public/frontend/index.html; \
+    printf '\n/* leadops-cache-refresh-v85 */\nself.addEventListener("install",()=>self.skipWaiting());self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.map(k=>caches.delete(k)))).then(()=>self.clients.claim())));\n' >> /home/frappe/frappe-bench/apps/crm/crm/public/frontend/sw.js; \
     chown -R frappe:root "$font_dir"; \
     rm /tmp/vazirmatn-global.css
 USER frappe
